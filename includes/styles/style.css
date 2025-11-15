@@ -1,0 +1,405 @@
+/* -------------------------------------- */
+/* 0. BASE STYLES & RESETS */
+/* -------------------------------------- */
+:root {
+    /* Color Palette */
+    --color-primary: #007bff;        /* Hospital Blue for CTAs */
+    --color-secondary: #6c757d;      /* Grey for secondary buttons */
+    --color-accent: #28a745;         /* Green for success/highlights */
+    --color-text: #333;              /* Dark text */
+    --color-light-bg: #f8f9fa;       /* Light background */
+    --color-white: #fff;
+    
+    /* Typography */
+    --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-white);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+h1, h2, h3, h4 {
+    margin-bottom: 0.8em;
+    font-weight: 600;
+}
+
+/* -------------------------------------- */
+/* 1. HEADER & NAVIGATION */
+/* -------------------------------------- */
+.main-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.logo img {
+    height: 30px;
+    margin-right: 10px;
+}
+
+/* Primary Nav */
+.primary-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.primary-nav a {
+    color: var(--color-text);
+    font-size: 1rem;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.primary-nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Auth Buttons */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* -------------------------------------- */
+/* 2. BUTTON STYLES */
+/* -------------------------------------- */
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    border: 1px solid transparent;
+}
+
+.btn-login {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-white);
+}
+
+.btn-login:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-register, .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.btn-register:hover, .btn-primary:hover {
+    background-color: #0056b3; /* Darker blue */
+    border-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* -------------------------------------- */
+/* 3. HERO SECTION */
+/* -------------------------------------- */
+.hero-section {
+    background-color: var(--color-light-bg);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-headline {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.hero-subtext {
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.btn-cta {
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+/* Quick Search */
+.quick-search {
+    display: flex;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.quick-search input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-search {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    border-radius: 0;
+    padding: 10px 25px;
+}
+
+/* -------------------------------------- */
+/* 4. CORE CONTENT SECTIONS */
+/* -------------------------------------- */
+.section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--color-primary);
+}
+
+/* Featured Specialties Grid */
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.specialty-card {
+    background-color: var(--color-white);
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block; /* Make the whole card clickable */
+    color: var(--color-text);
+}
+
+.specialty-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.specialty-card img {
+    height: 50px;
+    margin-bottom: 15px;
+}
+
+.specialty-card h3 {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+}
+
+/* Value Props Grid */
+.props-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    text-align: left;
+}
+
+.value-prop-item {
+    flex-basis: 30%;
+    padding: 20px;
+    background-color: var(--color-light-bg);
+    border-radius: 8px;
+}
+
+.value-prop-item img {
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.value-prop-item h3 {
+    font-size: 1.1rem;
+}
+
+/* Featured Doctors Grid */
+.doctor-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.doctor-card {
+    width: 250px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--color-white);
+    text-align: center;
+}
+
+.doctor-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.doctor-card h4 {
+    margin-bottom: 5px;
+}
+
+.doctor-card .specialty {
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.doctor-card .rating {
+    color: gold; /* Simple star color */
+    margin-bottom: 15px;
+}
+
+/* -------------------------------------- */
+/* 5. FOOTER */
+/* -------------------------------------- */
+.main-footer {
+    background-color: #343a40; /* Dark background */
+    color: #f8f9fa;
+    padding: 40px 0 10px;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding-bottom: 20px;
+}
+
+.main-footer h4 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer-links ul, .footer-legal ul {
+    list-style: none;
+}
+
+.footer-links a, .footer-legal a {
+    color: #adb5bd;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-links a:hover, .footer-legal a:hover {
+    color: var(--color-white);
+}
+
+.copyright-bar {
+    border-top: 1px solid #495057;
+    padding-top: 10px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.social-media {
+    margin-top: 10px;
+}
+
+.social-media img {
+    height: 20px;
+    margin: 0 5px;
+    filter: invert(1); /* Makes icons white/light */
+}
+
+/* -------------------------------------- */
+/* 6. MEDIA QUERIES (Responsiveness) */
+/* -------------------------------------- */
+@media (max-width: 992px) {
+    /* Header adjustments for smaller screens */
+    .primary-nav {
+        display: none; /* Hide full nav on smaller screens, typically replaced by a hamburger menu */
+    }
+
+    .header-content {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .auth-buttons {
+        margin-top: 15px;
+    }
+
+    /* Content grid adjustments */
+    .props-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .value-prop-item {
+        flex-basis: 90%;
+        max-width: 400px;
+    }
+
+    .doctor-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .doctor-card {
+        width: 90%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
